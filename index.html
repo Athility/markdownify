@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkDownify | Document to Markdown Converter</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Background Decorative Gradients -->
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-file-code"></i>
+                </div>
+                <div>
+                    <h1>MarkDownify</h1>
+                    <p class="subtitle">Powered by Microsoft MarkItDown</p>
+                </div>
+            </div>
+            <div class="header-badge">
+                <span class="status-indicator online"></span>
+                <span>Local Engine Active</span>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Panel: Upload & Queue -->
+            <section class="panel left-panel">
+                <div class="card dropzone-card">
+                    <div id="dropzone" class="dropzone">
+                        <input type="file" id="fileInput" multiple style="display: none;">
+                        <div class="dropzone-content">
+                            <div class="upload-icon-wrapper">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <h3>Drag & drop files here</h3>
+                            <p>or <span class="browse-link">browse files</span> from your computer</p>
+                            <span class="file-limits">Supports PDF, DOCX, PPTX, XLSX, HTML, ZIP, JPG, PNG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card queue-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-list-ul"></i> File Queue (<span id="queueCount">0</span>)</h2>
+                        <button id="clearQueueBtn" class="btn btn-secondary btn-sm" disabled>Clear All</button>
+                    </div>
+                    <div class="file-queue-container">
+                        <div id="emptyQueueState" class="empty-state">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <p>Queue is empty. Drop some files to get started.</p>
+                        </div>
+                        <ul id="fileQueue" class="file-queue"></ul>
+                    </div>
+                    <div class="queue-actions">
+                        <button id="convertBtn" class="btn btn-primary w-full" disabled>
+                            <span class="btn-text">Convert Files</span>
+                            <span class="loader" style="display: none;"><i class="fa-solid fa-spinner fa-spin"></i></span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Console & Results -->
+            <section class="panel right-panel">
+                <!-- Terminal Console -->
+                <div class="card console-card">
+                    <div class="card-header console-header">
+                        <div class="console-controls">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <span class="console-title">system_logs.sh</span>
+                        <button id="clearLogsBtn" class="btn-icon-link" title="Clear Logs">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <div class="console-body" id="consoleBody">
+                        <div class="log-line system-msg">[SYSTEM] Engine initialized. Waiting for files...</div>
+                    </div>
+                </div>
+
+                <!-- Conversion Results -->
+                <div class="card results-card">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-circle-check text-success"></i> Converted Files</h2>
+                        <button id="downloadAllBtn" class="btn btn-secondary btn-sm" style="display: none;">
+                            <i class="fa-solid fa-download"></i> Download All
+                        </button>
+                    </div>
+                    <div class="results-container">
+                        <div id="emptyResultsState" class="empty-state">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <p>Converted files will appear here for download.</p>
+                        </div>
+                        <div id="resultsList" class="results-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Convert documents, spreadsheets, presentations, and images to clean, standards-compliant Markdown. Run locally offline.</p>
+        </footer>
+    </div>
+
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
